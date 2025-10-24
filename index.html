@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Para Você 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #E8D8FB 0%, #EAD7F7 50%, #D9B8F0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Hello Kitty */
+        .hello-kitty-deco {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hello-kitty-deco::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 12px;
+            width: 14px;
+            height: 18px;
+            background: white;
+            border-radius: 50% 50% 0 0;
+            transform: rotate(-25deg);
+        }
+
+        .hello-kitty-deco::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            right: 12px;
+            width: 14px;
+            height: 18px;
+            background: white;
+            border-radius: 50% 50% 0 0;
+            transform: rotate(25deg);
+        }
+
+        .hello-kitty-deco {
+            background: 
+                radial-gradient(circle at 20px 25px, #333 3px, transparent 3px),
+                radial-gradient(circle at 40px 25px, #333 3px, transparent 3px),
+                radial-gradient(circle at 15px 32px, #FF66B2 6px, transparent 6px),
+                radial-gradient(circle at 45px 32px, #FF66B2 6px, transparent 6px),
+                white;
+        }
+
+        /* Envelope Container */
+        .envelope-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto 25px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            touch-action: manipulation;
+        }
+
+        .envelope:active:not(.open) {
+            transform: scale(0.98);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(135deg, #D9B8F0 0%, #EAD7F7 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 2;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(-180deg);
+        }
+
+        /* Efeito de brilho quando abre */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: all 0.6s ease;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .envelope.open::before {
+            width: 300px;
+            height: 300px;
+            opacity: 1;
+            transition: all 0.4s ease;
+        }
+
+        /* Corações flutuantes */
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 4;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .envelope.open .hearts {
+            opacity: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 18px;
+            animation: floatUp 3s ease-in infinite;
+            opacity: 0;
+        }
+
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 30%; animation-delay: 0.5s; }
+        .heart:nth-child(3) { left: 50%; animation-delay: 1s; }
+        .heart:nth-child(4) { left: 70%; animation-delay: 1.5s; }
+        .heart:nth-child(5) { left: 90%; animation-delay: 2s; }
+
+        @keyframes floatUp {
+            0% {
+                bottom: -10%;
+                opacity: 0;
+                transform: translateX(0) scale(0.5);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                bottom: 110%;
+                opacity: 0;
+                transform: translateX(20px) scale(1);
+            }
+        }
+
+        .card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateY(120%) scale(0.8);
+            width: 90%;
+            max-height: 85%;
+            background: white;
+            border-radius: 8px;
+            padding: 25px 20px;
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.5s;
+            overflow-y: auto;
+            z-index: 1;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .envelope.open .card {
+            transform: translate(-50%, -50%) translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .card h1 {
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #D9B8F0, #FF66B2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 18px;
+            font-weight: 700;
+            animation: fadeInDown 0.8s ease 1.2s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #333;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease 1.4s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Botões */
+        button {
+            background: linear-gradient(135deg, #FF66B2 0%, #D9B8F0 100%);
+            color: white;
+            border: none;
+            padding: 15px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 102, 178, 0.35);
+            position: relative;
+            overflow: hidden;
+            touch-action: manipulation;
+            -webkit-appearance: none;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #D9B8F0 0%, #EAD7F7 100%);
+            color: #333;
+            font-size: 0.9rem;
+            padding: 12px 26px;
+            margin-top: 10px;
+            animation: fadeIn 1s ease 1.6s both;
+        }
+
+        /* Responsividade Mobile */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .hello-kitty-deco {
+                width: 50px;
+                height: 50px;
+                margin-bottom: 15px;
+            }
+
+            .hello-kitty-deco::before,
+            .hello-kitty-deco::after {
+                width: 12px;
+                height: 15px;
+            }
+
+            .hello-kitty-deco {
+                background: 
+                    radial-gradient(circle at 17px 21px, #333 2.5px, transparent 2.5px),
+                    radial-gradient(circle at 33px 21px, #333 2.5px, transparent 2.5px),
+                    radial-gradient(circle at 13px 27px, #FF66B2 5px, transparent 5px),
+                    radial-gradient(circle at 37px 27px, #FF66B2 5px, transparent 5px),
+                    white;
+            }
+
+            .envelope {
+                height: 240px;
+            }
+
+            .envelope-flap {
+                height: 120px;
+            }
+
+            .card {
+                padding: 20px 18px;
+            }
+
+            .card h1 {
+                font-size: 1.4rem;
+                margin-bottom: 15px;
+            }
+
+            .card p {
+                font-size: 0.95rem;
+                line-height: 1.6;
+                margin-bottom: 18px;
+            }
+
+            button {
+                padding: 14px 28px;
+                font-size: 0.95rem;
+            }
+
+            .btn-download {
+                padding: 11px 24px;
+                font-size: 0.85rem;
+            }
+
+            .heart {
+                font-size: 16px;
+            }
+        }
+
+        /* Mobile muito pequeno */
+        @media (max-width: 360px) {
+            .envelope {
+                height: 220px;
+            }
+
+            .card h1 {
+                font-size: 1.3rem;
+            }
+
+            .card p {
+                font-size: 0.9rem;
+            }
+
+            button {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Landscape mobile */
+        @media (max-height: 600px) and (orientation: landscape) {
+            body {
+                padding: 10px;
+            }
+
+            .hello-kitty-deco {
+                margin-bottom: 10px;
+            }
+
+            .envelope {
+                height: 200px;
+            }
+
+            .envelope-container {
+                margin-bottom: 15px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .card h1 {
+                font-size: 1.3rem;
+                margin-bottom: 10px;
+            }
+
+            .card p {
+                font-size: 0.9rem;
+                margin-bottom: 15px;
+            }
+
+            button {
+                padding: 10px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hello-kitty-deco"></div>
+        
+        <div class="envelope-container">
+            <div class="envelope" id="envelope">
+                <div class="envelope-flap"></div>
+                <div class="hearts">
+                    <div class="heart">💕</div>
+                    <div class="heart">💖</div>
+                    <div class="heart">💗</div>
+                    <div class="heart">💕</div>
+                    <div class="heart">💖</div>
+                </div>
+                <div class="card">
+                    <h1>1 Mês Juntos 💕</h1>
+                    <p id="letter-text">
+                        OIII meu amor, c ta bem??? espero que sim pprt, so quero te dizer que eu te amo e que hoje dia 24/10 fez 1 mês que estamos juntos (nao vou acentuar as palavras nao fds
+                        mo ruim fazer isso no pc) eu te amo muito ta bom? eu sei que nao sou a melhor pessoa desse mundo, mas... eu tarei desposto para fazer de td para ser a melhor pessoa para vc.
+                        Eu sei que sou meio escroto as vezes, tenho umas brincadeiras meio """""""estupidas""""""""" mais vc e a unica guria que eu faço isso. 
+                        eu tento ser o mais autentico possivel para vc, e eu nao tou zuando. Eu pesno da seguinte maneira - eu joao augusto, nao queria que ela fizesse as coisas q ela fez com os 
+                        ex dela cmg, eu acharia escroto desculpa, ent eu nao vou fazer nada doq eu fiz com minhas ex, com vc!!. Tenha ctz disso, eu odeio muitas coisas e uma delas e a mentira pra mim
+                        mentiu uma vez, ok (DEPENDE DOQ FOR NE PFVR NE) mentiu a segunda vez eu ja perdi total confiança na pessoa. Man vc acabou de mandar "eu ue ler" "mas cou deixar surpresa" MÓ ANALFABETA
+                        PQP KAKAAKAKKAKAKAKAKA analfabeta do caralho, mais eu te amo. Uma curiosidade minha, eu nao sou muito de ficar falando que vc ta bonita, eu falo que vc ta gtz, pq?? pq todos falam bonita
+                        e eu sou o unico panaca q fala gtz ne, mais emfim eu sou falo isso, pq pra mim existe uma grande diferença entre bonita e gostoza (bonita= uau que roupa bonita, noss q cabelo lindo uau)
+                        (gostoza= vc)zoas KAKAKAKAKAKKA, gostoza para mim é literalmente a junção de bonita, junta tudo (seu corpo, seu cabelo, seu perfume, seus olhos, sua boca, sua beleza interna e sua beleza externa
+                        suas emoçoẽs...) sim, isso tudo que eu falei resume a voce literalmente. silencio, acabei de pensar em uma coisa para acresentar aqui Às vezes me pego pensando que a beleza não está apenas no
+                        que os olhos veem, mas na energia que alguém carrega. E você, de um jeito único, ilumina tudo ao seu redor. Cada sorriso seu é como um instante de eternidade que eu gostaria de guardar, e cada
+                        olhar seu me lembra que a perfeição existe, mesmo que por breves momentos. E quanto mais eu te conheço, mais percebo que a beleza de alguém também está na forma como faz o outro se sentir.
+                        Com você, tudo parece mais leve, mais colorido, como se o mundo inteiro tivesse decidido sorrir junto com você. E é por isso que, mesmo em apenas um mês, cada momento ao seu lado já se tornou inesquecível.
+                        E então, me vejo sorrindo sozinho só de pensar em você, como se o universo tivesse conspirado para que nossos caminhos se cruzassem. Cada detalhe seu — seu jeito de olhar, de rir
+                        , de falar — é uma pequena obra de arte que eu tenho a sorte de contemplar. Se um mês já me trouxe tanta felicidade, mal posso imaginar o que os próximos trarão. Com você, tudo se torna extraordinário,
+                        e eu só quero continuar descobrindo cada pedacinho do seu mundo, lado a lado. Uma coisa que eu posso falar com toda razão do mundo... Se eu tivesse a capacidade de escrever tudo oque eu sinto,
+                        tudo que eu vejo quando olho para vocẽ, tudo que passa em minha cabeça em uma folha, o mundo nao teria mais arvore para fazer papel, porque eu usaria tudo para descrever isso e mesmo assim
+                        ia ficar faltando folha para descrever a sua beleza, para descrever oque meu coração sente quando teve, oque eu sinto quando estou perto de vocẽ e oque eu imagino quando penso no nosso futuro.
+                        Platão uma vez disse "O seu olhar é a própria promessa da felicidade, uma beleza que não se define, que transcende qualquer conceito, e que permanece na memória como algo eterno.
+                        Cada instante que o encontro é como uma obra de arte que agrada ao coração sem precisar de explicação, uma alegria que parece durar para sempre, e que me faz perceber que a verdadeira
+                        beleza não está apenas na aparência, mas na luz que você traz ao mundo e em quem tem a sorte de contemplá-la." E eu concordo com ele plenamente. Vou escrever um negocio so que eu vou pegar algumas
+                        referencias no google porque eu sou burrinho (so que vou escrever totalmente da minha forma) Quando olho nos seus olhos, meu cérebro não apenas percebe beleza;
+                        ele reage como se cada detalhe seu ativasse redes complexas de recompensa e conexão. Os neurônios espelho me fazem sentir suas emoções como se fossem minhas,
+                        e a liberação de dopamina e ocitocina reforça a alegria, a atração e o vínculo entre nós. Seus olhos funcionam como uma janela bioquímica para minha mente, 
+                        sincronizando batimentos, atenção e emoção, de um jeito que a ciência só começa a compreender. É fascinante perceber que, mesmo explicando com termos neurológicos, 
+                        nada consegue capturar completamente o efeito profundo que você tem sobre mim — porque o que sinto vai além de qualquer experimento ou teoria, é puro e genuíno. Para terminar, quero te dizer que cada momento
+                        em que passamos juntos, cada merda que fizemos (vc sabe doq eu tou falando) cada coisa que fizemos um ao outro rir (tipo o trem da veia de hj) quero te dizer que vocẽ pode confiar em mim 
+                        e ter a plena certeza que nunca vou trair sua confiança, se eu, algum dia fiz vocẽ ficar triste.. me fale por favor, caso eu vinher a fazer alguma coisa que vocẽ nao goste, nao curta ou algo do tipo 
+                        me avise por favor, nao quero que a gente se distancie por burrice minha, ou por algo que eu fiz e nao tive a capacidade de enchergar... Mais uma coisa pra acabar com isso logo ne, OBRIGADO
+                        literal obrigado... 1 mês é bastante coisa em pprt, espero que a gente fiquepor mais tmp sem brincadeira. Aora tchauuuuu meu amoooooooor, EUUUUUUUUUUU TEEEEEEEEE AMOOOOOOOOOOOOOOO muitooooooooooooo SUA FORMIGA.
+                    </p>
+                    <button class="btn-download" id="btnDownload">💾 Guardar Carta</button>
+                </div>
+            </div>
+        </div>
+        
+        <button id="btnToggle">💌 Abrir Cartinha</button>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const btnToggle = document.getElementById('btnToggle');
+        const btnDownload = document.getElementById('btnDownload');
+        const letterText = document.getElementById('letter-text');
+        
+        let isOpen = false;
+        
+        // Previne zoom duplo-toque no iOS
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+        
+        btnToggle.addEventListener('click', function() {
+            isOpen = !isOpen;
+            
+            if (isOpen) {
+                envelope.classList.add('open');
+                btnToggle.textContent = '✉️ Fechar Cartinha';
+            } else {
+                envelope.classList.remove('open');
+                btnToggle.textContent = '💌 Abrir Cartinha';
+            }
+        });
+        
+        btnDownload.addEventListener('click', function() {
+            const text = letterText.textContent;
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'cartinha-1-mes.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+    </script>
+</body>
+</html>
